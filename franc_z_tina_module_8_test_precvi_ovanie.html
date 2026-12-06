@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francúzština – Module 8 | Interaktívny tréner slovíčok</title>
+  <style>
+    /* ==========================================================================
+       DIZAJNOVÉ PREMENNÉ (Inšpirované francúzskou trikolórou & moderným UI)
+       ========================================================================== */
+    :root {
+      --navy: #142850;
+      --navy-light: #27496d;
+      --navy-soft: #eef2f9;
+      --cream: #faf9f6;
+      --card-bg: #ffffff;
+      --coral: #e63946;
+      --coral-hover: #c92a37;
+      --coral-soft: #fdebed;
+      --success: #1b8a5a;
+      --success-soft: #e6f5ee;
+      --warning: #d97706;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(20, 40, 80, 0.06);
+      --shadow-md: 0 10px 30px rgba(20, 40, 80, 0.09);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Horný dekoračný prúžok v štýle francúzskej trikolóry */
+    .tricolor-bar {
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 33.33%, #ffffff 33.33%, #ffffff 66.66%, var(--coral) 66.66%, var(--coral) 100%);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+      padding: 1.5rem 1rem 3rem;
+      flex: 1;
+    }
+
+    /* Hlavička aplikácie */
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .badge-module {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      color: var(--navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Hlavná karta */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      margin-bottom: 1.5rem;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sekcie */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Nastavenia na úvodnej obrazovke */
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .length-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 520px) {
+      .length-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-pill {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--navy-light);
+      background: var(--navy-soft);
+    }
+
+    .choice-pill.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(20, 40, 80, 0.2);
+    }
+
+    .choice-pill .num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .choice-pill .desc {
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+
+    /* Prepínače */
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+    }
+
+    .toggle-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .toggle-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.25s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--navy);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* Tlačidlá */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.9rem 1.5rem;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background-color: var(--coral);
+      color: #fff;
+      width: 100%;
+      font-size: 1.08rem;
+      box-shadow: 0 6px 18px rgba(230, 57, 70, 0.28);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--coral-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-light);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid var(--border);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background-color: var(--navy-soft);
+    }
+
+    /* Rozbaľovací ťahák / Slovník */
+    .glossary-toggle {
+      width: 100%;
+      margin-top: 1rem;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid rgba(20, 40, 80, 0.12);
+    }
+
+    .glossary-panel {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .glossary-filter {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      font-family: inherit;
+    }
+
+    .glossary-filter:focus {
+      outline: none;
+      border-color: var(--navy);
+    }
+
+    .glossary-group-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--coral);
+      font-weight: 800;
+      margin: 1rem 0 0.5rem;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .glossary-table tr {
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .glossary-table td {
+      padding: 0.55rem 0.4rem;
+      vertical-align: top;
+    }
+
+    .glossary-fr {
+      font-weight: 700;
+      color: var(--navy);
+      width: 42%;
+    }
+
+    .glossary-gender {
+      width: 18%;
+      text-align: center;
+    }
+
+    .tag-gender {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .tag-gender.f {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .tag-gender.both {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .tag-gender.verb {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    /* ==========================================================================
+       OBRAZOVKA TESTU
+       ========================================================================== */
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--navy-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--coral));
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .task-type-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+    }
+
+    .question-prompt {
+      font-size: clamp(1.35rem, 3.8vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+      line-height: 1.3;
+    }
+
+    .question-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1.4rem;
+    }
+
+    /* Možnosti A / B / C */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--navy-soft);
+      transform: translateX(3px);
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #0f5132;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+      color: #842029;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--coral);
+      color: #fff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Doplňovačka (písanie) */
+    .write-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      font-size: 1.15rem;
+      font-family: inherit;
+      font-weight: 600;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--navy);
+      transition: var(--transition);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 4px rgba(20, 40, 80, 0.1);
+    }
+
+    .text-input.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .text-input.wrong {
+      border-color: var(--coral);
+      background: var(--coral-soft);
+    }
+
+    /* Francúzske špeciálne znaky */
+    .accent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .accent-btn {
+      background: var(--navy-soft);
+      border: 1px solid rgba(20, 40, 80, 0.15);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .accent-btn:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .write-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hint-text {
+      font-size: 0.88rem;
+      color: var(--warning);
+      font-weight: 600;
+      background: #fef3c7;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    /* Spätná väzba po odpovedi */
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.success {
+      background: var(--success-soft);
+      border-left: 5px solid var(--success);
+      color: #0f5132;
+    }
+
+    .feedback-box.error {
+      background: var(--coral-soft);
+      border-left: 5px solid var(--coral);
+      color: #842029;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .next-btn-wrap {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       ZÁVEREČNÉ VYHODNOTENIE
+       ========================================================================== */
+    .score-hero {
+      text-align: center;
+      padding: 1rem 0 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 10px 25px rgba(20, 40, 80, 0.22);
+      border: 5px solid var(--coral);
+    }
+
+    .score-percent {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-fraction {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    .witty-quote {
+      background: var(--navy-soft);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.35rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      max-width: 580px;
+      margin: 0.85rem auto 0;
+      position: relative;
+    }
+
+    .mistakes-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .mistake-item {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--coral);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .mistake-item strong {
+      color: var(--navy);
+    }
+
+    .mistake-detail {
+      margin-top: 0.25rem;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .result-actions .btn {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <div class="container">
+    <header>
+      <div class="badge-module">🇫🇷 Francúzština • Module 8</div>
+      <h1>C’est parti ! Tréner slovíčok</h1>
+      <p class="subtitle">Precvič si preklad, písanie s diakritikou aj určovanie rodu (30 slovíčok)</p>
+    </header>
+
+    <!-- ======================================================================
+         1. ÚVODNÁ OBRAZOVKA
+         ====================================================================== -->
+    <main id="screen-start" class="card">
+      <div class="section-title">1. Vyber dĺžku testu</div>
+      <div class="length-grid" id="length-selector">
+        <div class="choice-pill active" data-count="10" role="button" tabindex="0">
+          <span class="num">10</span>
+          <span class="desc">Rýchla rozcvička</span>
+        </div>
+        <div class="choice-pill" data-count="15" role="button" tabindex="0">
+          <span class="num">15</span>
+          <span class="desc">Zlatá stredná cesta</span>
+        </div>
+        <div class="choice-pill" data-count="30" role="button" tabindex="0">
+          <span class="num">30</span>
+          <span class="desc">Kompletný Module 8</span>
+        </div>
+      </div>
+
+      <div class="toggle-box">
+        <div class="toggle-info">
+          <strong>Skryť členy pri otázke na rod</strong>
+          <span>Pri testovaní rodu (napr. <em>désert</em> namiesto <em>un désert</em>) ti člen neprezradí odpoveď.</span>
+        </div>
+        <label class="switch" aria-label="Skryť členy pri otázke na rod">
+          <input type="checkbox" id="hide-articles-toggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button id="btn-start-quiz" class="btn btn-primary">
+        Spustiť test 🚀
+      </button>
+
+      <button id="btn-toggle-glossary" class="btn glossary-toggle" type="button">
+        📖 Zobraziť ťahák / Slovník (Module 8)
+      </button>
+
+      <div id="glossary-panel" class="glossary-panel hidden">
+        <input type="text" id="glossary-search" class="glossary-filter" placeholder="Hľadať slovíčko po francúzsky alebo po slovensky...">
+        <div id="glossary-content"></div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         2. TEST / KVÍZ OBRAZOVKA
+         ====================================================================== -->
+    <section id="screen-quiz" class="card hidden" aria-live="polite">
+      <div class="quiz-top-bar">
+        <span id="quiz-progress-text">Otázka 1 z 10</span>
+        <span id="quiz-score-live">Body: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="quiz-progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div id="task-badge" class="task-type-badge">Typ úlohy</div>
+      <div id="question-prompt" class="question-prompt">Otázka</div>
+      <div id="question-sub" class="question-sub">Podnadpis</div>
+
+      <!-- Kontajner pre A/B/C alebo Rod -->
+      <div id="options-container" class="options-list hidden"></div>
+
+      <!-- Kontajner pre Doplňovačku -->
+      <div id="write-container" class="write-box hidden">
+        <input type="text" id="write-input" class="text-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Napíš francúzsky výraz...">
+        
+        <div class="accent-bar" id="accent-bar" aria-label="Francúzske špeciálne znaky">
+          <button type="button" class="accent-btn" data-char="é">é</button>
+          <button type="button" class="accent-btn" data-char="è">è</button>
+          <button type="button" class="accent-btn" data-char="ê">ê</button>
+          <button type="button" class="accent-btn" data-char="à">à</button>
+          <button type="button" class="accent-btn" data-char="ç">ç</button>
+          <button type="button" class="accent-btn" data-char="î">î</button>
+          <button type="button" class="accent-btn" data-char="ô">ô</button>
+          <button type="button" class="accent-btn" data-char="û">û</button>
+          <button type="button" class="accent-btn" data-char="œ">œ</button>
+          <button type="button" class="accent-btn" data-char="'">'</button>
+        </div>
+
+        <div id="hint-area" class="hidden"></div>
+
+        <div class="write-actions">
+          <button type="button" id="btn-submit-write" class="btn btn-navy">Skontrolovať odpoveď</button>
+          <button type="button" id="btn-show-hint" class="btn btn-outline">💡 Nápoveda</button>
+        </div>
+      </div>
+
+      <!-- Spätná väzba -->
+      <div id="feedback-box" class="feedback-box hidden">
+        <div id="feedback-title" class="feedback-title"></div>
+        <div id="feedback-text"></div>
+      </div>
+
+      <div id="next-btn-wrap" class="next-btn-wrap hidden">
+        <button type="button" id="btn-next" class="btn btn-navy">Ďalšia otázka →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ZÁVEREČNÉ VYHODNOTENIE
+         ====================================================================== -->
+    <section id="screen-result" class="card hidden">
+      <div class="score-hero">
+        <div class="score-circle">
+          <span id="result-percent" class="score-percent">100%</span>
+          <span id="result-fraction" class="score-fraction">10 / 10</span>
+        </div>
+        <h2 id="result-heading" style="color: var(--navy); font-size: 1.5rem;">Výsledok testu</h2>
+        <div id="witty-quote" class="witty-quote"></div>
+      </div>
+
+      <div id="mistakes-section" class="hidden">
+        <div class="section-title">📝 Slovíčka na zopakovanie (<span id="mistakes-count">0</span>)</div>
+        <div id="mistakes-list" class="mistakes-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btn-retry-mistakes" class="btn btn-primary hidden">
+          🔁 Precvičiť iba chybné slovíčka
+        </button>
+        <button type="button" id="btn-new-test" class="btn btn-navy">
+          ✨ Nový test
+        </button>
+        <button type="button" id="btn-back-home" class="btn btn-outline">
+          🏠 Úvodná obrazovka
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Francúzština – Module 8 • Všetkých 30 slovíčok zo zoznamu • Pripravené pre študentov
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. DÁTA: PRESNÝ ZOZNAM 30 SLOVÍČOK Z MODULE 8 (ŽIADNE INÉ)
+       ========================================================================== */
+    const VOCABULARY = [
+      // 1. Kontinenty a krajiny
+      { id: 1, category: "Kontinenty a krajiny", fr: "l'Australie", bare: "Australie", gender: "f", sk: ["Austrália"] },
+      { id: 2, category: "Kontinenty a krajiny", fr: "l'Afrique", bare: "Afrique", gender: "f", sk: ["Afrika"] },
+      { id: 3, category: "Kontinenty a krajiny", fr: "l'Amérique", bare: "Amérique", gender: "f", sk: ["Amerika"] },
+      { id: 4, category: "Kontinenty a krajiny", fr: "l'Asie", bare: "Asie", gender: "f", sk: ["Ázia"] },
+      { id: 5, category: "Kontinenty a krajiny", fr: "la Malaisie", bare: "Malaisie", gender: "f", sk: ["Malajzia"] },
+
+      // 2. Podstatné mená
+      { id: 6, category: "Podstatné mená", fr: "une éruption volcanique", bare: "éruption volcanique", gender: "f", sk: ["sopečná erupcia", "výbuch sopky"] },
+      { id: 7, category: "Podstatné mená", fr: "un ethnologue", bare: "un ethnologue", keepArticleOnGender: true, gender: "m", sk: ["etnológ"] },
+      { id: 8, category: "Podstatné mená", fr: "une ethnologue", bare: "une ethnologue", keepArticleOnGender: true, gender: "f", sk: ["etnologička"] },
+      { id: 9, category: "Podstatné mená", fr: "l'architecture", bare: "architecture", gender: "f", sk: ["architektúra"] },
+      { id: 10, category: "Podstatné mená", fr: "un désert", bare: "désert", gender: "m", sk: ["púšť"] },
+      { id: 11, category: "Podstatné mená", fr: "une destination", bare: "destination", gender: "f", sk: ["cieľ cesty", "destinácia"] },
+      { id: 12, category: "Podstatné mená", fr: "la détente", bare: "détente", gender: "f", sk: ["oddych", "uvoľnenie"] },
+      { id: 13, category: "Podstatné mená", fr: "l'équipage", bare: "équipage", gender: "m", sk: ["posádka"] },
+      { id: 14, category: "Podstatné mená", fr: "une escale", bare: "escale", gender: "f", sk: ["medzipristátie", "zastávka v prístave"] },
+      { id: 15, category: "Podstatné mená", fr: "une ascension", bare: "ascension", gender: "f", sk: ["výstup (na horu)", "výstup"] },
+      { id: 16, category: "Podstatné mená", fr: "un continent", bare: "continent", gender: "m", sk: ["kontinent", "svetadiel"] },
+      { id: 17, category: "Podstatné mená", fr: "un crabe", bare: "crabe", gender: "m", sk: ["krab"] },
+      { id: 18, category: "Podstatné mená", fr: "un exploit", bare: "exploit", gender: "m", sk: ["hrdinský čin", "výnimočný výkon"] },
+      { id: 19, category: "Podstatné mená", fr: "un guide", bare: "guide", gender: "m", sk: ["sprievodca"] },
+      { id: 20, category: "Podstatné mená", fr: "la jungle", bare: "jungle", gender: "f", sk: ["džungľa"] },
+      { id: 21, category: "Podstatné mená", fr: "un chien de traîneau", bare: "chien de traîneau", gender: "m", sk: ["záprahový pes"] },
+      { id: 22, category: "Podstatné mená", fr: "un décollage", bare: "décollage", gender: "m", sk: ["vzlet", "štart (lietadla)", "štart"] },
+
+      // 3. Slovesá
+      { id: 23, category: "Slovesá", fr: "bronzer", bare: "bronzer", gender: "verb", sk: ["opaľovať sa"] },
+      { id: 24, category: "Slovesá", fr: "décoller", bare: "décoller", gender: "verb", sk: ["vzlietnuť"] },
+      { id: 25, category: "Slovesá", fr: "se dépenser", bare: "se dépenser", gender: "verb", sk: ["vybiť sa (fyzicky)", "vybiť sa"] },
+      { id: 26, category: "Slovesá", fr: "parcourir", bare: "parcourir", gender: "verb", sk: ["prejsť", "precestovať"] },
+
+      // 4. Prídavné mená (obojaký rod)
+      { id: 27, category: "Prídavné mená", fr: "formidable", bare: "formidable", gender: "both", sk: ["úžasný"] },
+      { id: 28, category: "Prídavné mená", fr: "incroyable", bare: "incroyable", gender: "both", sk: ["neuveriteľný"] },
+      { id: 29, category: "Prídavné mená", fr: "immangeable", bare: "immangeable", gender: "both", sk: ["nejedlý"] },
+      { id: 30, category: "Prídavné mená", fr: "impensable", bare: "impensable", gender: "both", sk: ["nemysliteľný"] }
+    ];
+
+    /* ==========================================================================
+       2. VTIPNÉ ZÁVEREČNÉ HODNOTENIA (OBMIEŇAJÚ SA PODĽA VÝSLEDKU)
+       ========================================================================== */
+    const WITTY_COMMENTS = {
+      perfect: [
+        "Magnifique ! 100 %! Ešte chvíľu a v Paríži ťa začnú podozrievať, že si sa narodil s bagetou pod pazuchou.",
+        "Incroyable et formidable ! Ani jediná chybička. Molière by ti práve teraz zatlieskal v stoji.",
+        "Perfektný výkon! Keby bola francúzština kontinent, práve si ho celý precestoval bez jediného medzipristátia.",
+        "C'est un véritable exploit ! Tvoja francúzština je taká hladká ako štart lietadla bez turbulencií."
+      ],
+      high: [
+        "Très bien ! Skoro dokonalé! Ešte doladiť pár detailov a môžeš ísť robiť sprievodcu po francúzskej džungli.",
+        "Formidable výkon! Pár drobností ušlo, ale na objednanie croissantu aj prežitie v Malajzii to bohate stačí.",
+        "Výborná práca! Tvoj mozog sa dnes fyzicky vybil (se dépenser) na jednotku s hviezdičkou.",
+        "Skvelé skóre! K 100 % chýbal už len kúsok – asi ako krabovi na púšti k moru."
+      ],
+      medium: [
+        "Pas mal ! Nie je to zlé, ale občas ti mužský a ženský rod urobili v hlave menšiu sopečnú erupciu.",
+        "Slušný základ! Niektoré slovíčka boli ešte trochu 'immangeable' (nejedlé), ale druhé kolo to istí.",
+        "Polovica cesty za tebou! Teraz si daj krátku 'détente' (oddych) a skús si opraviť tie chybné slovíčka.",
+        "Dobrá snaha! Ešte to chce trochu potrénovať, aby z tvojej francúzštiny nebol záprahový pes bez saní."
+      ],
+      low: [
+        "Oulala... Dnes to bolo trochu 'impensable' (nemysliteľné), ale nevadí – aj Eiffelovku stavali postupne!",
+        "Nevadí, každý raz začínal! Odporúčam otvoriť ťahák na úvodnej obrazovke a dať si odvetu.",
+        "Posádka hlási mierne turbulencie! Mrkni na slovíčka v zozname a o chvíľu vzlietneš ako profesionál.",
+        "Dnes si sa skôr opaľoval (bronzer) než učil, však? Klikni na 'Precvičiť iba chybné slovíčka' a naprav to!"
+      ]
+    };
+
+    /* ==========================================================================
+       3. STAV APLIKÁCIE
+       ========================================================================== */
+    let state = {
+      selectedCount: 10,
+      hideArticles: true,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      mistakes: [],
+      answered: false,
+      lastQuoteIndex: {}
+    };
+
+    /* ==========================================================================
+       4. POMOCNÉ FUNKCIE
+       ========================================================================== */
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function formatSk(skArray) {
+      // Zobrazí hlavné významy pekne oddelené čiarkou (bez duplicitných skrátených tvarov)
+      if (skArray.length > 1 && skArray[0].startsWith(skArray[1])) {
+        return skArray[0];
+      }
+      return skArray.join(", ");
+    }
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .trim()
+        .replace(/[’`´]/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function stripArticle(frStr) {
+      return frStr
+        .replace(/^(un|une|la|le|les)\s+/i, "")
+        .replace(/^l['’]/i, "")
+        .trim();
+    }
+
+    function getGenderLabel(gender) {
+      switch (gender) {
+        case "m": return "mužský rod (m)";
+        case "f": return "ženský rod (ž)";
+        case "both": return "obojaký rod (m aj ž)";
+        case "verb": return "sloveso (bez rodu)";
+        default: return "";
+      }
+    }
+
+    /* ==========================================================================
+       5. GENERÁTOR TESTU (STRIEDANIE A/B/C, DOPLŇOVAČKY A RODU)
+       ========================================================================== */
+    function generateQuestions(wordPool) {
+      const selectedWords = shuffle(wordPool);
+      const questions = [];
+      // Striedame vzor úloh: A (výber), B (doplňovačka), C (rod)
+      const pattern = ["ABC", "WRITE", "GENDER"];
+      let patternOffset = Math.floor(Math.random() * 3);
+
+      selectedWords.forEach((word, idx) => {
+        let taskType = pattern[(idx + patternOffset) % pattern.length];
+
+        // Slovesá nemajú rod -> ak na sloveso padne GENDER, zmeníme ho na ABC alebo WRITE
+        if (taskType === "GENDER" && word.gender === "verb") {
+          taskType = idx % 2 === 0 ? "ABC" : "WRITE";
+        }
+
+        if (taskType === "ABC") {
+          // Náhodne striedame smer prekladu: FR -> SK alebo SK -> FR
+          const direction = Math.random() < 0.55 ? "FR_TO_SK" : "SK_TO_FR";
+          const distractors = shuffle(VOCABULARY.filter(w => w.id !== word.id)).slice(0, 2);
+
+          if (direction === "FR_TO_SK") {
+            const options = shuffle([
+              { text: formatSk(word.sk), isCorrect: true },
+              { text: formatSk(distractors[0].sk), isCorrect: false },
+              { text: formatSk(distractors[1].sk), isCorrect: false }
+            ]);
+            questions.push({
+              type: "ABC",
+              direction,
+              word,
+              badge: "Výber A / B / C • Preklad do slovenčiny",
+              prompt: word.fr,
+              sub: `Kategória: ${word.category} — Vyber správny slovenský význam:`,
+              options,
+              correctDisplay: formatSk(word.sk)
+            });
+          } else {
+            const options = shuffle([
+              { text: word.fr, isCorrect: true },
+              { text: distractors[0].fr, isCorrect: false },
+              { text: distractors[1].fr, isCorrect: false }
+            ]);
+            questions.push({
+              type: "ABC",
+              direction,
+              word,
+              badge: "Výber A / B / C • Preklad do francúzštiny",
+              prompt: formatSk(word.sk),
+              sub: `Kategória: ${word.category} — Vyber správny francúzsky výraz:`,
+              options,
+              correctDisplay: word.fr
+            });
+          }
+        } else if (taskType === "WRITE") {
+          questions.push({
+            type: "WRITE",
+            word,
+            badge: "Doplňovačka • Písanie",
+            prompt: formatSk(word.sk),
+            sub: `Kategória: ${word.category} (${getGenderLabel(word.gender)}) — Napíš po francúzsky:`,
+            correctDisplay: word.fr
+          });
+        } else if (taskType === "GENDER") {
+          // Zobrazenie slovíčka so skrytým alebo zobrazeným členom podľa nastavenia
+          let displayWord = word.fr;
+          if (state.hideArticles && !word.keepArticleOnGender) {
+            displayWord = word.bare;
+          }
+
+          const options = [
+            { text: "Mužský rod (masculin – un / le)", value: "m", isCorrect: word.gender === "m" },
+            { text: "Ženský rod (féminin – une / la)", value: "f", isCorrect: word.gender === "f" },
+            { text: "Obojaký rod (m aj ž – rovnaký tvar)", value: "both", isCorrect: word.gender === "both" }
+          ];
+
+          questions.push({
+            type: "GENDER",
+            word,
+            badge: "Určenie rodu • Gramatika",
+            prompt: displayWord,
+            sub: `Význam: „${formatSk(word.sk)}“ — Akého rodu je toto slovíčko?`,
+            options,
+            correctDisplay: `${word.fr} → ${getGenderLabel(word.gender)}`
+          });
+        }
+      });
+
+      return questions;
+    }
+
+    /* ==========================================================================
+       6. VYKRESLENIE SLOVNÍKA / ŤAHÁKU NA ÚVODNEJ OBRAZOVKE
+       ========================================================================== */
+    function renderGlossary(filterText = "") {
+      const container = document.getElementById("glossary-content");
+      const query = normalizeText(filterText);
+
+      const categories = [
+        "Kontinenty a krajiny",
+        "Podstatné mená",
+        "Slovesá",
+        "Prídavné mená"
+      ];
+
+      let html = "";
+
+      categories.forEach(cat => {
+        const items = VOCABULARY.filter(item => {
+          if (item.category !== cat) return false;
+          if (!query) return true;
+          const matchFr = normalizeText(item.fr).includes(query);
+          const matchSk = item.sk.some(s => normalizeText(s).includes(query));
+          return matchFr || matchSk;
+        });
+
+        if (items.length > 0) {
+          html += `<div class="glossary-group-title">${cat}</div>`;
+          html += `<table class="glossary-table"><tbody>`;
+          items.forEach(item => {
+            let badgeClass = "";
+            let badgeLabel = "";
+            if (item.gender === "m") { badgeClass = ""; badgeLabel = "rod: m"; }
+            else if (item.gender === "f") { badgeClass = "f"; badgeLabel = "rod: ž"; }
+            else if (item.gender === "both") { badgeClass = "both"; badgeLabel = "m aj ž"; }
+            else { badgeClass = "verb"; badgeLabel = "sloveso"; }
+
+            html += `
+              <tr>
+                <td class="glossary-fr">${item.fr}</td>
+                <td class="glossary-gender"><span class="tag-gender ${badgeClass}">${badgeLabel}</span></td>
+                <td>${formatSk(item.sk)}</td>
+              </tr>
+            `;
+          });
+          html += `</tbody></table>`;
+        }
+      });
+
+      if (!html) {
+        html = `<p style="color: var(--text-muted); text-align: center; padding: 1rem;">Žiadne slovíčko nezodpovedá hľadanému výrazu.</p>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    /* ==========================================================================
+       7. OVLÁDANIE OBRAZOVIEK A PRIEBEH TESTU
+       ========================================================================== */
+    function showScreen(screenId) {
+      ["screen-start", "screen-quiz", "screen-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(screenId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startQuiz(customPool = null) {
+      state.hideArticles = document.getElementById("hide-articles-toggle").checked;
+      const pool = customPool
+        ? customPool
+        : shuffle(VOCABULARY).slice(0, state.selectedCount);
+
+      state.questions = generateQuestions(pool);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.mistakes = [];
+      state.answered = false;
+
+      showScreen("screen-quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+      state.answered = false;
+
+      // Horný ukazovateľ pokroku
+      document.getElementById("quiz-progress-text").textContent = `Otázka ${state.currentIndex + 1} z ${total}`;
+      document.getElementById("quiz-score-live").textContent = `Body: ${state.score}`;
+      document.getElementById("quiz-progress-bar").style.width = `${(state.currentIndex / total) * 100}%`;
+
+      document.getElementById("task-badge").textContent = q.badge;
+      document.getElementById("question-prompt").textContent = q.prompt;
+      document.getElementById("question-sub").textContent = q.sub;
+
+      // Skrytie spätnej väzby a tlačidla Ďalej
+      document.getElementById("feedback-box").classList.add("hidden");
+      document.getElementById("next-btn-wrap").classList.add("hidden");
+
+      const optionsContainer = document.getElementById("options-container");
+      const writeContainer = document.getElementById("write-container");
+
+      if (q.type === "ABC" || q.type === "GENDER") {
+        writeContainer.classList.add("hidden");
+        optionsContainer.classList.remove("hidden");
+        optionsContainer.innerHTML = "";
+
+        const letters = ["A", "B", "C"];
+        q.options.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt.text}</span>
+          `;
+          btn.addEventListener("click", () => handleOptionSelect(btn, opt, q));
+          optionsContainer.appendChild(btn);
+        });
+      } else if (q.type === "WRITE") {
+        optionsContainer.classList.add("hidden");
+        writeContainer.classList.remove("hidden");
+
+        const input = document.getElementById("write-input");
+        input.value = "";
+        input.disabled = false;
+        input.classList.remove("correct", "wrong");
+
+        const hintArea = document.getElementById("hint-area");
+        hintArea.classList.add("hidden");
+        hintArea.innerHTML = "";
+
+        document.getElementById("btn-submit-write").disabled = false;
+        document.getElementById("btn-show-hint").disabled = false;
+
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function handleOptionSelect(clickedBtn, selectedOpt, q) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const allBtns = document.querySelectorAll("#options-container .option-btn");
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (q.options[idx].isCorrect) {
+          btn.classList.add("correct");
+        }
+      });
+
+      if (selectedOpt.isCorrect) {
+        state.score++;
+        showFeedback(true, "Správne! Très bien !", `Celý tvar: <strong>${q.word.fr}</strong> — ${formatSk(q.word.sk)} (${getGenderLabel(q.word.gender)}).`);
+      } else {
+        clickedBtn.classList.add("wrong");
+        recordMistake(q, selectedOpt.text);
+        showFeedback(false, "Tentokrát to nevyšlo.", `Správna odpoveď je: <strong>${q.correctDisplay}</strong>.`);
+      }
+
+      updateAfterAnswer();
+    }
+
+    function handleWriteSubmit() {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      const input = document.getElementById("write-input");
+      const userRaw = input.value.trim();
+
+      if (!userRaw) {
+        input.focus();
+        return;
+      }
+
+      state.answered = true;
+      input.disabled = true;
+      document.getElementById("btn-submit-write").disabled = true;
+      document.getElementById("btn-show-hint").disabled = true;
+
+      const userNorm = normalizeText(userRaw);
+      const targetFull = normalizeText(q.word.fr);
+      const targetBare = normalizeText(stripArticle(q.word.fr));
+
+      // Pri "un ethnologue" a "une ethnologue" vyžadujeme aj správny člen, aby sa rozlíšil rod
+      const exactMatch = userNorm === targetFull;
+      const bareMatch = !q.word.keepArticleOnGender && (userNorm === targetBare);
+
+      if (exactMatch || bareMatch) {
+        state.score++;
+        input.classList.add("correct");
+        const note = bareMatch
+          ? `Uznané! Plný tvar s členom je: <strong>${q.word.fr}</strong>.`
+          : `Presne tak: <strong>${q.word.fr}</strong>.`;
+        showFeedback(true, "Výborne! Parfait !", note);
+      } else {
+        input.classList.add("wrong");
+        recordMistake(q, userRaw);
+        showFeedback(false, "Chybička se vloudila.", `Tvoja odpoveď: <em>${escapeHtml(userRaw)}</em><br>Správne má byť: <strong>${q.word.fr}</strong>.`);
+      }
+
+      updateAfterAnswer();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function recordMistake(q, userAnswer) {
+      state.mistakes.push({
+        word: q.word,
+        taskBadge: q.badge,
+        prompt: q.prompt,
+        userAnswer,
+        correctDisplay: q.correctDisplay
+      });
+    }
+
+    function showFeedback(isSuccess, title, htmlText) {
+      const box = document.getElementById("feedback-box");
+      box.className = `feedback-box ${isSuccess ? "success" : "error"}`;
+      document.getElementById("feedback-title").textContent = title;
+      document.getElementById("feedback-text").innerHTML = htmlText;
+      box.classList.remove("hidden");
+    }
+
+    function updateAfterAnswer() {
+      document.getElementById("quiz-score-live").textContent = `Body: ${state.score}`;
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = state.currentIndex + 1 < state.questions.length
+        ? "Ďalšia otázka →"
+        : "Zobraziť vyhodnotenie 🏁";
+      document.getElementById("next-btn-wrap").classList.remove("hidden");
+    }
+
+    /* ==========================================================================
+       8. ZÁVEREČNÉ VYHODNOTENIE S OBMIEŇAJÚCIM SA VTIPNÝM KOMENTÁROM
+       ========================================================================== */
+    function showResults() {
+      const total = state.questions.length;
+      const percent = Math.round((state.score / total) * 100);
+
+      document.getElementById("result-percent").textContent = `${percent}%`;
+      document.getElementById("result-fraction").textContent = `${state.score} / ${total}`;
+
+      let tier = "low";
+      if (percent === 100) tier = "perfect";
+      else if (percent >= 80) tier = "high";
+      else if (percent >= 50) tier = "medium";
+
+      const pool = WITTY_COMMENTS[tier];
+      let quoteIdx = Math.floor(Math.random() * pool.length);
+      if (state.lastQuoteIndex[tier] === quoteIdx && pool.length > 1) {
+        quoteIdx = (quoteIdx + 1) % pool.length;
+      }
+      state.lastQuoteIndex[tier] = quoteIdx;
+
+      document.getElementById("witty-quote").textContent = `„${pool[quoteIdx]}“`;
+
+      const mistakesSection = document.getElementById("mistakes-section");
+      const mistakesList = document.getElementById("mistakes-list");
+      const retryBtn = document.getElementById("btn-retry-mistakes");
+
+      if (state.mistakes.length > 0) {
+        mistakesSection.classList.remove("hidden");
+        retryBtn.classList.remove("hidden");
+        document.getElementById("mistakes-count").textContent = state.mistakes.length;
+
+        mistakesList.innerHTML = state.mistakes.map(m => `
+          <div class="mistake-item">
+            <div><strong>${m.word.fr}</strong> — ${formatSk(m.word.sk)} <span style="color:var(--text-muted); font-size:0.82rem;">(${getGenderLabel(m.word.gender)})</span></div>
+            <div class="mistake-detail">Úloha: ${m.taskBadge} • Tvoja odpoveď: <em>${escapeHtml(m.userAnswer)}</em></div>
+          </div>
+        `).join("");
+      } else {
+        mistakesSection.classList.add("hidden");
+        retryBtn.classList.add("hidden");
+      }
+
+      showScreen("screen-result");
+    }
+
+    /* ==========================================================================
+       9. UDALOSTI (EVENT LISTENERS)
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderGlossary();
+
+      // Výber počtu otázok
+      document.querySelectorAll("#length-selector .choice-pill").forEach(pill => {
+        const selectPill = () => {
+          document.querySelectorAll("#length-selector .choice-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.selectedCount = parseInt(pill.dataset.count, 10);
+        };
+        pill.addEventListener("click", selectPill);
+        pill.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectPill();
+          }
+        });
+      });
+
+      // Rozbalenie ťaháku
+      document.getElementById("btn-toggle-glossary").addEventListener("click", () => {
+        const panel = document.getElementById("glossary-panel");
+        const isHidden = panel.classList.toggle("hidden");
+        document.getElementById("btn-toggle-glossary").textContent = isHidden
+          ? "📖 Zobraziť ťahák / Slovník (Module 8)"
+          : "📕 Skryť ťahák / Slovník";
+      });
+
+      document.getElementById("glossary-search").addEventListener("input", e => {
+        renderGlossary(e.target.value);
+      });
+
+      // Štart testu
+      document.getElementById("btn-start-quiz").addEventListener("click", () => startQuiz());
+
+      // Klikateľné francúzske znaky
+      document.querySelectorAll("#accent-bar .accent-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById("write-input");
+          if (input.disabled) return;
+          const char = btn.dataset.char;
+          const start = input.selectionStart || input.value.length;
+          const end = input.selectionEnd || input.value.length;
+          input.value = input.value.slice(0, start) + char + input.value.slice(end);
+          input.focus();
+          input.setSelectionRange(start + char.length, start + char.length);
+        });
+      });
+
+      // Nápoveda pri doplňovačke
+      document.getElementById("btn-show-hint").addEventListener("click", () => {
+        const q = state.questions[state.currentIndex];
+        const hintArea = document.getElementById("hint-area");
+        const bare = stripArticle(q.word.fr);
+        const masked = q.word.fr
+          .split(" ")
+          .map(part => part[0] + "•".repeat(Math.max(1, part.length - 1)))
+          .join(" ");
+        hintArea.innerHTML = `<span class="hint-text">💡 Nápoveda: ${masked} (${bare.length} písmen bez člena)</span>`;
+        hintArea.classList.remove("hidden");
+        document.getElementById("write-input").focus();
+      });
+
+      // Odoslanie doplňovačky tlačidlom alebo Enterom
+      document.getElementById("btn-submit-write").addEventListener("click", handleWriteSubmit);
+      document.getElementById("write-input").addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!state.answered) {
+            handleWriteSubmit();
+          } else {
+            document.getElementById("btn-next").click();
+          }
+        }
+      });
+
+      // Ďalšia otázka
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (state.currentIndex + 1 < state.questions.length) {
+          state.currentIndex++;
+          renderQuestion();
+        } else {
+          showResults();
+        }
+      });
+
+      // Akcie na výsledkovej obrazovke
+      document.getElementById("btn-retry-mistakes").addEventListener("click", () => {
+        const uniqueWords = [];
+        const seenIds = new Set();
+        state.mistakes.forEach(m => {
+          if (!seenIds.has(m.word.id)) {
+            seenIds.add(m.word.id);
+            uniqueWords.push(m.word);
+          }
+        });
+        startQuiz(uniqueWords);
+      });
+
+      document.getElementById("btn-new-test").addEventListener("click", () => startQuiz());
+      document.getElementById("btn-back-home").addEventListener("click", () => showScreen("screen-start"));
+    });
+  </script>
+</body>
+</html>
